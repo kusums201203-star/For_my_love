@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Kusum ❤️ Siddharth</title>
+
+<style>
+
+body{
+margin:0;
+font-family: "Courier New", monospace;
+background: linear-gradient(#0f2027,#203a43,#2c5364);
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+
+#box{
+background:rgba(0,0,0,0.6);
+padding:40px;
+border-radius:15px;
+width:70%;
+max-width:650px;
+text-align:center;
+backdrop-filter:blur(10px);
+}
+
+button{
+margin-top:20px;
+padding:10px 20px;
+border:none;
+background:#ff6b81;
+color:white;
+border-radius:10px;
+cursor:pointer;
+font-size:16px;
+}
+
+#text{
+text-align:left;
+line-height:1.6;
+font-size:18px;
+}
+
+#question{
+display:none;
+margin-top:20px;
+}
+
+.heart{
+position:absolute;
+color:#ff6b81;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+
+.star{
+position:absolute;
+background:white;
+border-radius:50%;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:0.3;}
+to{opacity:1;}
+}
+
+#counter{
+margin-top:10px;
+font-size:16px;
+color:#ffd1dc;
+}
+
+#bigheart{
+font-size:60px;
+cursor:pointer;
+margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="box">
+
+<h1>Siddharth ❤️</h1>
+
+<div id="counter"></div>
+
+<p id="text"></p>
+
+<button onclick="start()">Open Letter From Kusum</button>
+
+<div id="question">
+<p><b>So tell me honestly...</b></p>
+<p>Do you love me, MY LOVE? 😌</p>
+
+<button onclick="yes()">Yes ❤️</button>
+<button onclick="yes()">Obviously Yes</button>
+
+<div id="bigheart" onclick="secret()">💖</div>
+
+</div>
+
+</div>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=romantic-love-11786.mp3">
+</audio>
+
+<script>
+
+// LOVE COUNTER
+let startDate = new Date("October 29, 2025");
+
+function updateCounter(){
+let now = new Date();
+let diff = now - startDate;
+
+let days = Math.floor(diff / (1000*60*60*24));
+
+document.getElementById("counter").innerHTML =
+"Kusum has been talking to Siddharth for " + days + " days ❤️";
+}
+
+updateCounter();
+
+
+// LETTER
+
+let message = `
+Siddharth,
+
+So... we met online.
+
+On 29th October 2025.
+
+Out of billions of people on the internet,
+somehow my screen found you.
+
+At first I thought,
+"Okay this guy seems nice."
+
+Then it became,
+"Why am I smiling at my phone?"
+
+And now it's basically,
+"Why is this idiot so important to me?"
+
+Yes.
+I'm talking about you.
+
+MY LOVE.
+
+You live far away,
+but somehow you live in my thoughts
+every single day.
+
+Long distance is annoying.
+
+Because I can't steal your hoodie,
+poke your face,
+or annoy you in person.
+
+But still...
+
+Out of everyone in the world,
+I somehow ended up choosing you.
+
+And honestly?
+
+That's my favorite accident.
+
+So yeah...
+
+You're stuck with me now.
+
+— Kusum ❤️
+`;
+
+let i = 0;
+
+function start(){
+document.querySelector("button").style.display="none";
+type();
+}
+
+function type(){
+if(i < message.length){
+document.getElementById("text").innerHTML += message.charAt(i);
+i++;
+setTimeout(type,40);
+}else{
+document.getElementById("question").style.display="block";
+}
+}
+
+function yes(){
+document.getElementById("box").innerHTML =
+"<h1>I knew it 😌❤️</h1><p>Good. Because I love you too, Siddharth.<br><br>Distance doesn't change that.<br><br>— Kusum</p>";
+}
+
+function secret(){
+alert("Secret message from Kusum: You make my world softer, MY LOVE ❤️");
+}
+
+
+// FLOATING HEARTS
+
+function createHeart(){
+let heart = document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+10)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+}
+
+setInterval(createHeart,400);
+
+
+// STARS
+
+for(let i=0;i<80;i++){
+let star=document.createElement("div");
+star.className="star";
+star.style.width=Math.random()*3+"px";
+star.style.height=star.style.width;
+star.style.top=Math.random()*100+"%";
+star.style.left=Math.random()*100+"%";
+document.body.appendChild(star);
+}
+
+</script>
+
+</body>
+</html>
